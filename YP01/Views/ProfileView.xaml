@@ -1,0 +1,44 @@
+<UserControl x:Class="YP01.Views.ProfileView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="16">
+        <StackPanel MaxWidth="700">
+            <TextBlock Text="Профиль" FontSize="20" FontWeight="Bold" Margin="0,0,0,16"/>
+            <TextBlock x:Name="NameText"/>
+            <TextBlock x:Name="LoginText" Margin="0,4,0,0"/>
+            <TextBlock x:Name="EmailText" Margin="0,4,0,0"/>
+            <TextBlock x:Name="RoleText" Margin="0,4,0,16"/>
+            <Border x:Name="FrozenPanel" Background="#FDEDEC" Padding="12" Margin="0,0,0,16"
+                    Visibility="Collapsed" BorderBrush="#E74C3C" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="⚠ Аккаунт заморожен" FontWeight="Bold" Foreground="#C0392B"/>
+                    <TextBlock x:Name="FreezeReasonText" TextWrapping="Wrap" Margin="0,8,0,8"/>
+                    <Button Content="Оспорить заморозку" Click="Appeal_Click"/>
+                </StackPanel>
+            </Border>
+            <Border x:Name="AuthorRequestPanel" Background="#F4F6F7" Padding="12" Margin="0,0,0,16"
+                    BorderBrush="#DDD" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Заявка на роль автора" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="AuthorRequestStatusText" TextWrapping="Wrap" Margin="0,8,0,8"
+                               Foreground="#555"/>
+                    <Button x:Name="AuthorRequestBtn" Content="Подать заявку на роль автора"
+                            HorizontalAlignment="Left" Click="AuthorRequest_Click"/>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="Мои отзывы" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <ItemsControl x:Name="ReviewsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#EEE" BorderThickness="0,0,0,1" Padding="8" Margin="0,0,0,8">
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="{Binding Header}"/>
+                                <TextBlock Text="{Binding Body}" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

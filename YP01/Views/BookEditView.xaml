@@ -1,0 +1,37 @@
+<UserControl x:Class="YP01.Views.BookEditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="16">
+        <StackPanel MaxWidth="700">
+            <Button Content="← Назад" HorizontalAlignment="Left" Click="Back_Click" Margin="0,0,0,12"/>
+            <TextBlock x:Name="HeaderText" Text="Новая книга" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
+            <TextBlock Text="Название"/>
+            <TextBox x:Name="TitleBox" Margin="0,4,0,8"/>
+            <TextBlock Text="Описание"/>
+            <TextBox x:Name="DescBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,4,0,8"/>
+            <TextBlock Text="Обложка"/>
+            <Grid Margin="0,4,0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="CoverBox" Grid.Column="0" Margin="0,0,8,0"
+                         ToolTip="Полный путь к файлу или кнопка «Обзор…»"/>
+                <Button Grid.Column="1" Content="Обзор…" Padding="12,4" Click="BrowseCover_Click"/>
+            </Grid>
+            <Image x:Name="CoverPreview" Height="140" Margin="0,0,0,8" Stretch="Uniform"/>
+            <TextBlock Text="Текст книги"/>
+            <TextBox x:Name="ContentBox" Height="200" TextWrapping="Wrap" AcceptsReturn="True"
+                     VerticalScrollBarVisibility="Auto" Margin="0,4,0,8"/>
+            <TextBlock Text="Жанры"/>
+            <ListBox x:Name="GenresList" SelectionMode="Multiple" Height="120" DisplayMemberPath="GenreName"
+                     Margin="0,4,0,8"/>
+            <CheckBox x:Name="FrozenBox" Content="Заморожена (не показывать в каталоге для читателей)"
+                      Margin="0,0,0,12"/>
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="SaveButton" Content="Сохранить" Height="32" Width="120" Click="Save_Click"/>
+                <Button Content="Отмена" Height="32" Width="120" Margin="8,0,0,0" Click="Back_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

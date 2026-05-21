@@ -1,0 +1,67 @@
+<UserControl x:Class="YP01.Views.BookDetailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="12">
+        <StackPanel x:Name="Root" MaxWidth="900">
+            <Button Content="← Назад" HorizontalAlignment="Left" Click="Back_Click" Margin="0,0,0,12"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Height="240" Background="#ECF0F1" Margin="0,0,16,0">
+                    <Image x:Name="CoverImage" Stretch="Uniform"/>
+                </Border>
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="TitleText" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock x:Name="AuthorText" Margin="0,4,0,8"/>
+                    <TextBlock x:Name="GenresText" Foreground="Gray"/>
+                    <TextBlock x:Name="RatingText" Margin="0,8,0,8"/>
+                    <TextBlock x:Name="DescText" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button Content="Жалоба на книгу" Click="ComplaintBook_Click" Margin="0,0,8,0"/>
+                        <Button Content="Жалоба на автора" Click="ComplaintAuthor_Click" Margin="0,0,8,0"/>
+                        <Button x:Name="FreezeBookBtn" Content="Заморозить книгу" Click="FreezeBook_Click"
+                                Visibility="Collapsed"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            <TextBlock Text="Текст книги" FontWeight="SemiBold" Margin="0,16,0,8"/>
+            <TextBox x:Name="ContentBox" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True"
+                     Height="200" VerticalScrollBarVisibility="Auto" Margin="0,0,0,16"/>
+            <TextBlock Text="Отзывы" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <Border BorderBrush="#DDD" BorderThickness="1" Padding="12" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Оставить отзыв" FontWeight="SemiBold"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
+                        <TextBlock Text="Оценка:" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="RatingCombo" Width="60" Margin="8,0,0,0" SelectedIndex="4">
+                            <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/>
+                            <ComboBoxItem Content="3"/><ComboBoxItem Content="4"/><ComboBoxItem Content="5"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <TextBox x:Name="ReviewText" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+                    <Button x:Name="SubmitReviewBtn" Content="Отправить отзыв" HorizontalAlignment="Left" Margin="0,8,0,0"
+                            Click="SubmitReview_Click"/>
+                </StackPanel>
+            </Border>
+            <ItemsControl x:Name="ReviewsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#EEE" BorderThickness="0,0,0,1" Padding="8" Margin="0,0,0,8">
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="{Binding Header}"/>
+                                <TextBlock Text="{Binding Body}" TextWrapping="Wrap" Margin="0,4,0,8"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Пожаловаться" Tag="{Binding ReviewId}" Click="ComplaintReview_Click"/>
+                                    <Button Content="Заморозить" Tag="{Binding ReviewId}" Click="FreezeReview_Click"
+                                            Visibility="{Binding ShowFreeze}" Margin="8,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

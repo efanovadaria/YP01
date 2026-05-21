@@ -1,0 +1,12 @@
+<UserControl x:Class="YP01.Views.ReadingListsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:YP01.Controls">
+    <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+            <TextBlock Text="Список:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <ComboBox x:Name="SectionCombo" Width="160" SelectionChanged="Section_Changed"/>
+        </StackPanel>
+        <controls:BookGridControl x:Name="Grid"/>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,9 @@
+<UserControl x:Class="YP01.Views.CatalogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:YP01.Controls"
+             VerticalAlignment="Stretch"
+             HorizontalAlignment="Stretch"
+             Margin="12">
+    <controls:BookGridControl x:Name="Grid" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"/>
+</UserControl>

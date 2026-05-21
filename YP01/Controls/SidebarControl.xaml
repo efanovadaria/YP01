@@ -1,0 +1,36 @@
+<UserControl x:Class="YP01.Controls.SidebarControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="64" Background="#2C3E50">
+    <StackPanel>
+        <Button x:Name="BtnCatalog" Style="{StaticResource SidebarButtonStyle}" Tag="Catalog"
+                ToolTip="Каталог книг" Click="Nav_Click">
+            <TextBlock Text="📚" FontSize="22"/>
+        </Button>
+        <Button x:Name="BtnLists" Style="{StaticResource SidebarButtonStyle}" Tag="Lists"
+                ToolTip="Списки книг" Click="Nav_Click">
+            <TextBlock Text="📋" FontSize="22"/>
+        </Button>
+        <Button x:Name="BtnAuthor" Style="{StaticResource SidebarButtonStyle}" Tag="Author"
+                ToolTip="Страница автора" Click="Nav_Click" Visibility="Collapsed">
+            <TextBlock Text="✍" FontSize="22"/>
+        </Button>
+        <Button x:Name="BtnAdmin" Style="{StaticResource SidebarButtonStyle}" Tag="Admin"
+                ToolTip="Администрирование" Click="Nav_Click" Visibility="Collapsed">
+            <TextBlock Text="⚙" FontSize="22"/>
+        </Button>
+        <Button x:Name="BtnFrozen" Style="{StaticResource SidebarButtonStyle}" Tag="Frozen"
+                ToolTip="Заморозка аккаунта" Click="Nav_Click" Visibility="Collapsed">
+            <TextBlock Text="⚠" FontSize="22" Foreground="#E74C3C"/>
+        </Button>
+        <Separator Margin="4,8" Background="#34495E"/>
+        <Button x:Name="BtnProfile" Style="{StaticResource SidebarButtonStyle}" Tag="Profile"
+                ToolTip="Профиль" Click="Nav_Click">
+            <TextBlock Text="👤" FontSize="22"/>
+        </Button>
+        <Button x:Name="BtnLogout" Style="{StaticResource SidebarButtonStyle}" Tag="Logout"
+                ToolTip="Выход" Click="Logout_Click" Margin="0,16,0,0">
+            <TextBlock Text="⏻" FontSize="20"/>
+        </Button>
+    </StackPanel>
+</UserControl>
